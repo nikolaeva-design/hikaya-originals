@@ -28,12 +28,15 @@ let episodePlaying = false;
 if (reel) {
   const mobile = matchMedia('(max-width: 800px)');
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  const scenes = ['reel-mobile', 'emir-stable', 'emir-horses'];
+  const mobileScene = scenes[Math.floor(Math.random() * scenes.length)];
   let visible = false;
   function syncReel() {
-    const name = mobile.matches ? 'reel-mobile' : 'reel';
-    const src = name + '.mp4';
-    if (reel.getAttribute('poster') !== name + '.jpg') {
-      reel.poster = name + '.jpg';
+    const name = mobile.matches ? mobileScene : 'reel';
+    const suffix = mobile.matches ? '?v=4' : '';
+    const src = name + '.mp4' + suffix;
+    if (reel.getAttribute('poster') !== name + '.jpg' + suffix) {
+      reel.poster = name + '.jpg' + suffix;
       reel.removeAttribute('src');
       reel.load();
     }
