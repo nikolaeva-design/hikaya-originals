@@ -33,7 +33,7 @@ if (reel) {
   let visible = false;
   function syncReel() {
     const name = mobile.matches ? mobileScene : 'reel';
-    const suffix = mobile.matches ? '?v=4' : '';
+    const suffix = mobile.matches ? '?v=6' : '';
     const src = name + '.mp4' + suffix;
     if (reel.getAttribute('poster') !== name + '.jpg' + suffix) {
       reel.poster = name + '.jpg' + suffix;
