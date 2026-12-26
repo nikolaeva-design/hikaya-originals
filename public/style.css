@@ -240,7 +240,7 @@ article h1{font-size:clamp(44px,5vw,88px);line-height:.97;margin-top:20px;text-w
     overscroll-behavior-inline:contain;scrollbar-width:none;gap:3%;align-items:start
   }
   .episodes::-webkit-scrollbar{display:none}
-  .episode-slide{flex:0 0 82%;scroll-snap-align:start;scroll-snap-stop:always}
+  .episode-slide{flex:0 0 88%;scroll-snap-align:start;scroll-snap-stop:always}
   .episode-slide:last-child{scroll-snap-align:end}
   .episodes button,.episodes .playing{border-radius:17px}
   .episodes button:focus-visible,.playing video:focus-visible{outline:2px solid #ffce98;outline-offset:-4px}
