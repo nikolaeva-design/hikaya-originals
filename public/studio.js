@@ -173,7 +173,7 @@ const details = () => {
 };
 inquiry.addEventListener('input', event => {
   event.target.setCustomValidity('');
-  statusLine.textContent = 'Review and send your inquiry in your email app.';
+  statusLine.textContent = '';
 });
 inquiry.addEventListener('submit', event => {
   event.preventDefault();
