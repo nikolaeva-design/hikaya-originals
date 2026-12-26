@@ -357,3 +357,26 @@ p+.studio-list{margin-top:24px}
 .slate a{text-decoration:underline;text-decoration-color:#ffffff55;text-underline-offset:3px}
 .partner-section p+.partner-actions{margin-top:26px}
 @media(max-width:560px){.pathways{display:grid;gap:18px}.slate{font-size:14px}}
+
+/* Commercial services */
+.offer-group{border-top:1px solid #fff3;padding:clamp(36px,5vw,76px) 0}
+.offer-group h2{font-size:clamp(40px,5.4vw,86px);margin-bottom:32px}
+.offer-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px 2vw}
+.offer-grid img,.sample img{position:static;height:auto;border-radius:14px;aspect-ratio:16/9}
+.offer-grid h3{font-size:clamp(29px,2.65vw,46px);line-height:1.05;margin:16px 0 8px}
+.offer-grid p{font-size:16px;line-height:1.5;color:#cfcac6;margin:0}
+.offer-grid a:hover h3{color:#ffdfb9}
+.offer-lead h1{font-size:clamp(46px,6.1vw,104px);overflow-wrap:anywhere}
+.offer-lead .rights{margin:24px 0 0}
+.sample{display:grid;grid-template-columns:min(25%,150px) 1fr;align-items:center;gap:6%}
+.sample img{display:block;aspect-ratio:9/16}
+.estimate{display:flex;flex-wrap:wrap;gap:14px;margin:26px 0}
+.estimate label{flex:1 1 78px;font-size:14px}
+.estimate input{display:block;width:100%;padding:12px 6px;background:#1c1917;color:white;border:1px solid #fff4;border-radius:8px;font:16px Inter,sans-serif;margin-top:8px}
+.estimate output{flex-basis:100%;color:#ffdfb9}
+form[data-subject] textarea{height:auto;min-height:170px}
+@media(max-width:960px){.offer-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.offer-grid{grid-template-columns:1fr;gap:32px}.sample{align-items:start}.offer-grid h3{font-size:32px}.offer-lead h1{font-size:clamp(40px,12vw,60px)}}
+.offer-lead .offer-question{color:#efcda9;font-size:clamp(16px,1.25vw,20px);font-weight:600}.offer-lead .offer-question+p{margin-top:8px;font-size:clamp(16px,1.25vw,20px)}
+.crumb:has(+.offer-lead){padding-bottom:22px;font-size:14px;color:#cfcac6;line-height:1.6}
+.crumb:has(+.offer-lead) a{color:white}

@@ -187,7 +187,14 @@ inquiry.addEventListener('submit', event => {
       return;
     }
   }
-  const url = emailLink.href + '?subject=New%20series%20commission&body=' + encodeURIComponent(details());
+  const message = inquiry.elements.message;
+  if (inquiry.dataset.subject && message.value.trim() === message.defaultValue.trim()) {
+    message.setCustomValidity('Add your project details or replace the example before creating your email.');
+    message.reportValidity();
+    return;
+  }
+  const subject = inquiry.dataset.subject || 'New series commission';
+  const url = emailLink.href + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(details());
   if (url.length > 2000) {
     statusLine.textContent = 'Please shorten your message or use the email address in the footer.';
     return;
@@ -205,3 +212,26 @@ if (standalone) {
     standalone.play().catch(() => {});
   };
 }
+
+document.querySelectorAll('[data-calc]').forEach(box => {
+  const fields = Array.from(box.querySelectorAll('input'));
+  const result = box.querySelector('output');
+  function updateEstimate() {
+    if (fields.some(field => !field.validity.valid)) {
+      result.textContent = 'Enter whole numbers from 1 to 10,000.';
+      return;
+    }
+    const [episodes, amount, daily] = fields.map(field => field.valueAsNumber);
+    if (box.dataset.calc === 'budget') {
+      const seconds = episodes * amount;
+      result.textContent = Math.floor(seconds / 60) + ' min ' + seconds % 60 + ' sec of finished video';
+    } else if (amount > episodes) {
+      result.textContent = 'The opening drop cannot exceed the season length.';
+    } else {
+      const days = 1 + Math.ceil((episodes - amount) / daily);
+      result.textContent = days + (days === 1 ? ' release day' : ' release days');
+    }
+  }
+  box.addEventListener('input', updateEstimate);
+  updateEstimate();
+});
