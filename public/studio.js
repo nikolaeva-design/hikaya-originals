@@ -126,7 +126,7 @@ document.querySelectorAll('.episodes button').forEach(button => {
       player.removeAttribute('src');
       player.load();
       button.classList.toggle('retry', failed);
-      icon.textContent = failed ? 'Try again' : '▶';
+      icon.textContent = failed ? 'Try again' : '';
       button.setAttribute('aria-label', failed ? 'Retry: ' + label : label);
       frame.replaceWith(button);
       if (focused) button.focus({preventScroll:true});
