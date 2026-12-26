@@ -101,6 +101,126 @@ document.querySelectorAll('.episodes').forEach(row => {
   updateRow();
 });
 
+// One compact set of inline controls for both catalog cards and episode pages.
+function mountControls(frame, video) {
+  const panel = document.createElement('div');
+  panel.className = 'transport';
+  panel.innerHTML = '<input aria-label="Seek" type="range" min="0" max="0" step="0.1" value="0" disabled><div class="tools"><output>0:00</output><div class="audio-tools"></div></div>';
+  const tools = panel.querySelector('.tools');
+  const audio = panel.querySelector('.audio-tools');
+  const position = panel.querySelector('input');
+  const time = panel.querySelector('output');
+  const draw = (button, name, path) => {
+    button.setAttribute('aria-label', name);
+    button.title = name;
+    button.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="' + path + '"/></svg>';
+  };
+  function control(container, handler) {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.onclick = handler;
+    container.append(button);
+    return button;
+  }
+  function toggle() {
+    if (video.paused) video.play().catch(() => panel.classList.remove('idle'));
+    else video.pause();
+  }
+  const play = control(tools,toggle);
+  tools.prepend(play);
+  function updatePlay() {
+    if (video.paused) draw(play,'Play','M6 4L20 12 6 20Z');
+    else draw(play,'Pause','M8 5V19 M16 5V19');
+    reveal();
+  }
+  const mute = control(audio,() => {
+    if (!video.volume) { video.volume = 1; video.muted = false; }
+    else video.muted = !video.muted;
+  });
+  const volume = document.createElement('input');
+  volume.type = 'range';
+  volume.min = '0';
+  volume.max = '1';
+  volume.step = '0.01';
+  volume.setAttribute('aria-label','Volume');
+  audio.append(volume);
+  const paint = (bar, ratio) => bar.style.setProperty('--played', 100 * ratio + '%');
+  function updateSound() {
+    const silent = video.muted || video.volume === 0;
+    draw(mute,silent ? 'Unmute' : 'Mute','M3 9H7L13 4V20L7 15H3Z ' +
+      (silent ? 'M17 9L22 15M17 15L22 9' : 'M16 8Q20 12 16 16M19 5Q25 12 19 19'));
+    volume.value = silent ? 0 : video.volume;
+    paint(volume,Number(volume.value));
+  }
+  volume.oninput = () => {
+    video.muted = false;
+    video.volume = Number(volume.value);
+  };
+  if (document.pictureInPictureEnabled && video.requestPictureInPicture) {
+    const pip = control(tools, async () => {
+      try {
+        if (document.pictureInPictureElement === video) await document.exitPictureInPicture();
+        else await video.requestPictureInPicture();
+      } catch { pip.hidden = true; }
+    });
+    draw(pip,'Picture in picture','M3 17V5H21V11M12 13H22V20H12Z');
+  }
+  if (frame.requestFullscreen || frame.webkitRequestFullscreen || video.webkitEnterFullscreen) {
+    const full = control(tools,async () => {
+      try {
+        if (document.fullscreenElement) await document.exitFullscreen();
+        else if (document.webkitFullscreenElement) document.webkitExitFullscreen();
+        else if (frame.requestFullscreen) await frame.requestFullscreen();
+        else if (frame.webkitRequestFullscreen) frame.webkitRequestFullscreen();
+        else video.webkitEnterFullscreen();
+      } catch { video.webkitEnterFullscreen?.(); }
+    });
+    draw(full,'Toggle fullscreen','M9 4H4V9 M15 4H20V9 M4 15V20H9 M20 15V20H15');
+  }
+  function clock(seconds) {
+    return Math.floor(seconds/60) + ':' + String(Math.floor(seconds%60)).padStart(2,'0');
+  }
+  function progress() {
+    const duration = Number.isFinite(video.duration) ? video.duration : 0;
+    time.textContent = clock(video.currentTime) + (duration ? ' / ' + clock(duration) : '');
+    position.disabled = !duration;
+    position.max = duration;
+    position.value = video.currentTime;
+    position.setAttribute('aria-valuetext', time.textContent);
+    paint(position,duration ? video.currentTime/duration : 0);
+  }
+  position.oninput = () => { video.currentTime = Number(position.value); progress(); };
+  let idleTimer;
+  function reveal() {
+    clearTimeout(idleTimer);
+    panel.classList.remove('idle');
+    if (!video.paused) idleTimer = setTimeout(() => panel.classList.add('idle'),2500);
+  }
+  frame.addEventListener('pointermove',reveal);
+  frame.addEventListener('pointerdown',reveal);
+  frame.addEventListener('focusin',reveal);
+  video.addEventListener('click',toggle);
+  video.addEventListener('play',updatePlay);
+  video.addEventListener('pause',updatePlay);
+  video.addEventListener('timeupdate',progress);
+  video.addEventListener('durationchange',progress);
+  video.addEventListener('volumechange',updateSound);
+  video.addEventListener('keydown',event => {
+    if (event.key === ' ' || event.key === 'Enter') { event.preventDefault(); toggle(); }
+    if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
+      event.preventDefault();
+      video.currentTime = Math.max(0,video.currentTime + (event.key === 'ArrowLeft' ? -5 : 5));
+      reveal();
+    }
+  });
+  video.tabIndex = 0;
+  updatePlay();
+  updateSound();
+  progress();
+  frame.append(panel);
+  video.controls = false;
+}
+
 let stopEpisode;
 document.querySelectorAll('.episodes button').forEach(button => {
   const show = button.closest('article');
@@ -118,12 +238,13 @@ document.querySelectorAll('.episodes button').forEach(button => {
     player.poster = button.querySelector('img').src;
     player.setAttribute('aria-label', show.dataset.title + ', episode ' + episode);
     frame.append(player);
+    mountControls(frame,player);
     button.replaceWith(frame);
     player.focus({preventScroll:true});
     player.onplay = () => setEpisodePlaying(true);
     player.onpause = () => setEpisodePlaying(false);
     stopEpisode = (failed = false) => {
-      const focused = document.activeElement === player;
+      const focused = frame.contains(document.activeElement);
       player.onplay = player.onpause = player.onerror = player.onended = null;
       player.pause();
       player.removeAttribute('src');
@@ -162,7 +283,29 @@ filters.forEach(button => {
 const inquiry = $('#inquiry');
 if (inquiry) {
 const statusLine = $('#status');
-const emailLink = $('#studio-email');
+const query = new URLSearchParams(location.search);
+const picker = inquiry.elements.series;
+const contexts = {
+  licensing: ['Request licensing terms', 'Tell us your platform, territories, languages and release window.'],
+  rights: ['Rights inquiry', 'Include the page link, the work in question and your relationship to it.'],
+  privacy: ['Privacy inquiry', 'Describe your request without sharing sensitive information.']
+};
+const topic = query.get('topic');
+let topicLabel = picker ? 'Studio inquiry' : 'New series commission';
+if (picker && Object.hasOwn(contexts, topic)) {
+  const [title, prompt] = contexts[topic];
+  topicLabel = title;
+  $('#commission-title').textContent = title;
+  $('.inquiry-intro p').textContent = prompt;
+  inquiry.elements.message.placeholder = 'Your message';
+  if (topic === 'licensing') {
+    $('#series-picker').hidden = false;
+    picker.disabled = false;
+    picker.value = query.get('series') || '';
+    if (picker.selectedIndex < 0) picker.selectedIndex = 0;
+  }
+}
+const selectedSeries = () => picker && !picker.disabled ? picker.selectedOptions[0].text : '';
 const details = () => {
   const data = new FormData(inquiry);
   const field = key => data.get(key).trim();
@@ -171,6 +314,7 @@ const details = () => {
     'Company: ' + field('company'),
     'Email: ' + field('email'),
     'Phone: ' + field('phone'),
+    ...(selectedSeries() ? ['Series: ' + selectedSeries()] : []),
     '', field('message')
   ].join('\r\n');
 };
@@ -193,8 +337,8 @@ inquiry.addEventListener('submit', event => {
     message.reportValidity();
     return;
   }
-  const subject = inquiry.dataset.subject || 'New series commission';
-  const url = emailLink.href + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(details());
+  const subject = inquiry.dataset.subject || topicLabel + (selectedSeries() ? ' — ' + selectedSeries() : '');
+  const url = inquiry.action + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(details());
   if (url.length > 2000) {
     statusLine.textContent = 'Please shorten your message or use the email address in the footer.';
     return;
@@ -206,6 +350,11 @@ inquiry.addEventListener('submit', event => {
 
 const standalone = $('.watch video');
 if (standalone) {
+  const shell = document.createElement('div');
+  shell.className = 'watch-frame';
+  standalone.replaceWith(shell);
+  shell.append(standalone);
+  mountControls(shell,standalone);
   standalone.onerror = () => {
     if (!standalone.src.startsWith(base + '/')) return;
     standalone.src = standalone.src.replace('.cdn.digitaloceanspaces.com', '.digitaloceanspaces.com');

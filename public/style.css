@@ -26,10 +26,10 @@ small,footer{color:#aaa}
 h3{font-size:clamp(42px,5vw,84px);margin-top:24px;text-wrap:balance}
 article p{line-height:1.6;color:#c5c3c1;max-width:48ch}
 .episodes{display:grid;grid-template-columns:repeat(3,1fr);gap:1vw}
-.episodes button,.episodes .playing{position:relative;isolation:isolate;overflow:hidden;border-radius:18px;aspect-ratio:9/16;display:grid;place-items:center;width:100%}
+.episodes button[data-index],.episodes .playing{position:relative;isolation:isolate;overflow:hidden;border-radius:18px;aspect-ratio:9/16;display:grid;place-items:center;width:100%}
 img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0;z-index:-1}
 .episodes span{position:absolute;bottom:0;width:100%;display:flex;justify-content:space-between;padding:40px 7% 8%;background:linear-gradient(transparent,#000d);font-size:14px}
-.episodes button{-webkit-appearance:none;appearance:none;color:white;-webkit-tap-highlight-color:transparent}
+.episodes button[data-index]{-webkit-appearance:none;appearance:none;color:white;-webkit-tap-highlight-color:transparent}
 .episodes b{color:#fff}
 .episodes b:empty::before{content:"";width:0;height:0;border-top:8px solid transparent;border-bottom:8px solid transparent;border-left:13px solid currentColor;margin-left:3px}
 @media(hover:hover) and (pointer:fine){button:hover b{background:white;color:black}}
@@ -47,7 +47,7 @@ header{height:64px}.logo{font-size:25px}nav{gap:18px}
 h2{font-size:clamp(40px,13vw,50px)}
 h3{font-size:clamp(34px,10.5vw,40px)}
 article{display:block;padding:28px 0 0}h3{margin-top:12px}article p{font-size:14px}
-.episodes{gap:6px}.episodes button,.episodes .playing{border-radius:10px}.episodes span{font-size:11px}.episodes b{width:35px;height:35px;font-size:12px}
+.episodes{gap:6px}.episodes button[data-index],.episodes .playing{border-radius:10px}.episodes span{font-size:11px}.episodes b{width:35px;height:35px;font-size:12px}
 }
 @media(max-width:380px){time{display:none}}
 @media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}img{transition:transform .5s}button:hover img{transform:scale(1.045)}}
@@ -211,7 +211,7 @@ article h1{font-size:clamp(44px,5vw,88px);line-height:.97;margin-top:20px;text-w
 .guide ol{grid-template-columns:1fr;gap:10px}
 .watch{flex-direction:column;gap:24px;margin-top:8px}
 .watch video{width:min(92vw,37svh,400px)}
-.watch div{width:100%}
+.watch>div:not(.watch-frame){width:100%}
 .watch h1{margin:16px 0 10px}
 }
 
@@ -242,8 +242,8 @@ article h1{font-size:clamp(44px,5vw,88px);line-height:.97;margin-top:20px;text-w
   .episodes::-webkit-scrollbar{display:none}
   .episode-slide{flex:0 0 88%;scroll-snap-align:start;scroll-snap-stop:always}
   .episode-slide:last-child{scroll-snap-align:end}
-  .episodes button,.episodes .playing{border-radius:17px}
-  .episodes button:focus-visible,.playing video:focus-visible{outline:2px solid #ffce98;outline-offset:-4px}
+  .episodes button[data-index],.episodes .playing{border-radius:17px}
+  .episodes button[data-index]:focus-visible,.playing video:focus-visible{outline:2px solid #ffce98;outline-offset:-4px}
   .episodes span{font-size:14px;padding:55px 6% 6%}
   .episodes time{display:inline}
   .episodes b{width:48px;height:48px;font-size:16px}
@@ -380,3 +380,32 @@ form[data-subject] textarea{height:auto;min-height:170px}
 .offer-lead .offer-question{color:#efcda9;font-size:clamp(16px,1.25vw,20px);font-weight:600}.offer-lead .offer-question+p{margin-top:8px;font-size:clamp(16px,1.25vw,20px)}
 .crumb:has(+.offer-lead){padding-bottom:22px;font-size:14px;color:#cfcac6;line-height:1.6}
 .crumb:has(+.offer-lead) a{color:white}
+
+#series-picker[hidden]{display:none}
+#series-picker select{width:100%;margin-top:8px;padding:13px 14px;border:1px solid #ffffff30;border-radius:10px;background:#221e1b;color:white;font:16px Inter,sans-serif}
+.watch-frame{position:relative;isolation:isolate;overflow:hidden;border-radius:18px}
+.watch-frame,.playing{container-type:inline-size}
+.watch-frame{width:min(40vw,44svh,480px)}
+@media(max-width:700px){.watch-frame{width:min(92vw,37svh,400px)}}
+:is(.watch-frame,.playing):fullscreen{width:100%;height:100%;aspect-ratio:auto;border-radius:0;background:black}
+:is(.watch-frame,.playing):fullscreen video{width:100%;height:100%;object-fit:contain}
+.transport{position:absolute;inset:auto 0 0;padding:30px 12px 7px;background:linear-gradient(transparent,#000c);color:white;transition:opacity .18s;z-index:2}
+.transport.idle:not(:has(:focus-visible)):not(:hover){opacity:0;pointer-events:none}
+.transport .tools,.transport .audio-tools{display:flex;align-items:center}
+.transport .tools{margin:0 -6px}
+.transport output{margin-right:auto;font:12px Inter,sans-serif;white-space:nowrap;font-variant-numeric:tabular-nums}
+.transport button{color:white;flex:none;width:38px;height:40px;display:grid;place-items:center;-webkit-appearance:none}
+.transport button[hidden]{display:none}
+.transport svg{width:19px;height:19px;stroke:currentColor;fill:none;stroke-linejoin:round;stroke-linecap:round;stroke-width:2}
+.transport button:is([aria-label="Play"],[aria-label="Pause"]) svg{fill:currentColor}
+.transport button[aria-label="Pause"] svg{stroke-width:4}
+.transport input[type=range]{appearance:none;-webkit-appearance:none;margin:0;width:100%;padding:0;height:22px;border:0;border-radius:0;cursor:pointer;background:linear-gradient(to right,#fff var(--played),#fff6 var(--played)) center/100% 3px no-repeat}
+.transport input::-webkit-slider-thumb{-webkit-appearance:none;width:11px;height:11px;background:white;border:0;border-radius:50%}
+.transport input::-moz-range-thumb{width:11px;height:11px;background:white;border:0;border-radius:50%}
+.transport .audio-tools{position:relative}
+.transport .audio-tools input[type=range]{order:-1;width:clamp(42px,23cqw,94px);display:none;margin-left:6px}
+@media(hover:hover) and (pointer:fine){.transport .audio-tools:is(:hover,:focus-within) input[type=range]{display:block}
+.transport .tools:has(.audio-tools:is(:hover,:focus-within)) output{display:none}
+.transport .audio-tools{margin-left:auto}}
+@container(max-width:259px){.transport button{width:32px}.transport button[aria-label="Picture in picture"]{display:none}.transport output{font-size:11px}}
+@container(max-width:185px){.transport output{display:none}.transport .audio-tools{margin-left:auto}}
