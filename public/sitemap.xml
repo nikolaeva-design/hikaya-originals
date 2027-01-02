@@ -3,13 +3,22 @@
   <url>
     <loc>https://hikayaoriginals.com/</loc>
     <image:image>
-      <image:loc>https://hikayaoriginals.com/stills/in-front-of-everyone-1.jpg</image:loc>
+      <image:loc>https://hikayaoriginals.com/stills/before-we-choose-1.jpg</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://hikayaoriginals.com/stills/in-front-of-everyone-2.jpg</image:loc>
+      <image:loc>https://hikayaoriginals.com/stills/before-we-choose-2.jpg</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://hikayaoriginals.com/stills/in-front-of-everyone-3.jpg</image:loc>
+      <image:loc>https://hikayaoriginals.com/stills/before-we-choose-3.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://hikayaoriginals.com/stills/between-us-lies-1.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://hikayaoriginals.com/stills/between-us-lies-2.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://hikayaoriginals.com/stills/between-us-lies-3.jpg</image:loc>
     </image:image>
     <image:image>
       <image:loc>https://hikayaoriginals.com/stills/seven-nights-with-the-emir-1.jpg</image:loc>
@@ -19,15 +28,6 @@
     </image:image>
     <image:image>
       <image:loc>https://hikayaoriginals.com/stills/seven-nights-with-the-emir-3.jpg</image:loc>
-    </image:image>
-    <image:image>
-      <image:loc>https://hikayaoriginals.com/stills/desert-drama-1.jpg</image:loc>
-    </image:image>
-    <image:image>
-      <image:loc>https://hikayaoriginals.com/stills/desert-drama-2.jpg</image:loc>
-    </image:image>
-    <image:image>
-      <image:loc>https://hikayaoriginals.com/stills/desert-drama-3.jpg</image:loc>
     </image:image>
     <image:image>
       <image:loc>https://hikayaoriginals.com/commission-emir.jpg</image:loc>
@@ -744,6 +744,12 @@
       <image:loc>https://hikayaoriginals.com/services/studio.jpg</image:loc>
     </image:image>
     <image:image>
+      <image:loc>https://hikayaoriginals.com/services/reality.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://hikayaoriginals.com/services/romance.jpg</image:loc>
+    </image:image>
+    <image:image>
       <image:loc>https://hikayaoriginals.com/services/pilot.jpg</image:loc>
     </image:image>
     <image:image>
@@ -751,9 +757,6 @@
     </image:image>
     <image:image>
       <image:loc>https://hikayaoriginals.com/services/script.jpg</image:loc>
-    </image:image>
-    <image:image>
-      <image:loc>https://hikayaoriginals.com/services/reality.jpg</image:loc>
     </image:image>
     <image:image>
       <image:loc>https://hikayaoriginals.com/services/character.jpg</image:loc>
@@ -784,9 +787,6 @@
     </image:image>
     <image:image>
       <image:loc>https://hikayaoriginals.com/services/arabic.jpg</image:loc>
-    </image:image>
-    <image:image>
-      <image:loc>https://hikayaoriginals.com/services/romance.jpg</image:loc>
     </image:image>
     <image:image>
       <image:loc>https://hikayaoriginals.com/services/mystery.jpg</image:loc>
