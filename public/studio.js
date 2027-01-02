@@ -306,24 +306,16 @@ if (picker && Object.hasOwn(contexts, topic)) {
   }
 }
 const selectedSeries = () => picker && !picker.disabled ? picker.selectedOptions[0].text : '';
-const details = () => {
-  const data = new FormData(inquiry);
-  const field = key => data.get(key).trim();
-  return [
-    'Name: ' + field('name'),
-    'Company: ' + field('company'),
-    'Email: ' + field('email'),
-    'Phone: ' + field('phone'),
-    ...(selectedSeries() ? ['Series: ' + selectedSeries()] : []),
-    '', field('message')
-  ].join('\r\n');
-};
+const sendButton = inquiry.querySelector('button[type="submit"]');
+sendButton.disabled = false;
+let pending = false;
 inquiry.addEventListener('input', event => {
   event.target.setCustomValidity('');
   statusLine.textContent = '';
 });
-inquiry.addEventListener('submit', event => {
+inquiry.addEventListener('submit', async event => {
   event.preventDefault();
+  if (pending) return;
   for (const field of inquiry.querySelectorAll('[required]')) {
     if (!field.value.trim()) {
       field.setCustomValidity('Please complete this field.');
@@ -333,18 +325,40 @@ inquiry.addEventListener('submit', event => {
   }
   const message = inquiry.elements.message;
   if (inquiry.dataset.subject && message.value.trim() === message.defaultValue.trim()) {
-    message.setCustomValidity('Add your project details or replace the example before creating your email.');
+    message.setCustomValidity('Add your project details or replace the example before sending your inquiry.');
     message.reportValidity();
     return;
   }
   const subject = inquiry.dataset.subject || topicLabel + (selectedSeries() ? ' — ' + selectedSeries() : '');
-  const url = inquiry.action + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(details());
-  if (url.length > 2000) {
-    statusLine.textContent = 'Please shorten your message or use the email address in the footer.';
-    return;
+  const data = new FormData(inquiry);
+  data.set('subject', 'Hikaya Studio — ' + subject);
+  data.set('page', location.pathname);
+  if (selectedSeries()) data.set('series', selectedSeries());
+  const controls = Array.from(inquiry.elements).filter(field => !field.disabled);
+  pending = true;
+  controls.forEach(field => field.disabled = true);
+  sendButton.textContent = 'Sending…';
+  statusLine.textContent = 'Sending your inquiry…';
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), 20000);
+  try {
+    const response = await fetch(inquiry.action, {
+      method: 'POST', body: JSON.stringify(Object.fromEntries(data)),
+      headers: {'Content-Type': 'application/json', Accept: 'application/json'},
+      credentials: 'omit', signal: controller.signal
+    });
+    if (!response.ok || (await response.json()).success !== true) throw new Error();
+    inquiry.reset();
+    sendButton.textContent = 'Sent';
+    statusLine.textContent = 'Thank you. Your inquiry was sent to Hikaya Studio.';
+  } catch {
+    statusLine.textContent = 'We couldn’t confirm delivery. Your message is still here. Try again or email hikayadramaspace@gmail.com.';
+    sendButton.textContent = 'Try again';
+    controls.forEach(field => field.disabled = false);
+    pending = false;
+  } finally {
+    clearTimeout(timer);
   }
-  statusLine.textContent = 'Send the draft in your email app. If it didn’t open, use the email address in the footer.';
-  window.location.href = url;
 });
 }
 

@@ -30,9 +30,9 @@
 <meta name="twitter:image" content="https://hikayaoriginals.com/services/reality.jpg">
 <meta name="twitter:image:alt" content="Two singles exchange a look over breakfast at a villa">
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://hikayaoriginals.com/#studio", "name": "Hikaya Studio", "url": "https://hikayaoriginals.com/", "email": "hikayadramaspace@gmail.com", "description": "Commission an AI reality show or romance microdrama from Hikaya Studio. We develop original formats and produce vertical pilots and seasons for platforms and brands.", "logo": "https://hikayaoriginals.com/favicon-512.png", "knowsAbout": ["AI reality show production", "Romance microdrama production", "Vertical drama production", "Microdrama licensing", "Reality formats", "AI-assisted production", "Series localization"]}, {"@type": "WebSite", "@id": "https://hikayaoriginals.com/#website", "name": "Hikaya Studio", "url": "https://hikayaoriginals.com/", "inLanguage": "en", "publisher": {"@id": "https://hikayaoriginals.com/#studio"}}, {"@type": "WebPage", "@id": "https://hikayaoriginals.com/ai-reality-show-production#page", "url": "https://hikayaoriginals.com/ai-reality-show-production", "inLanguage": "en", "isPartOf": {"@id": "https://hikayaoriginals.com/#website"}, "mainEntity": {"@id": "https://hikayaoriginals.com/ai-reality-show-production#main"}, "relatedLink": ["https://hikayaoriginals.com/before-we-choose-episode-2", "https://hikayaoriginals.com/develop-a-reality-show-format"], "breadcrumb": {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://hikayaoriginals.com/"}, {"@type": "ListItem", "position": 2, "name": "Studio services", "item": "https://hikayaoriginals.com/services"}, {"@type": "ListItem", "position": 3, "name": "AI reality show production", "item": "https://hikayaoriginals.com/ai-reality-show-production"}]}, "name": "AI reality show production — Hikaya Studio", "description": "Commission an AI reality show for your platform. Hikaya Studio develops dating and competition formats and produces vertical pilots and full seasons.", "image": "https://hikayaoriginals.com/services/reality.jpg"}, {"@type": "Service", "@id": "https://hikayaoriginals.com/ai-reality-show-production#main", "name": "AI reality show production", "description": "Commission an AI reality show for your platform. Hikaya Studio develops dating and competition formats and produces vertical pilots and full seasons.", "url": "https://hikayaoriginals.com/ai-reality-show-production", "image": "https://hikayaoriginals.com/services/reality.jpg", "provider": {"@id": "https://hikayaoriginals.com/#studio"}, "serviceType": "AI reality show production"}]}</script>
-<link rel="preload" href="/style.css?v=controls1" as="style">
-<link rel="stylesheet" href="/style.css?v=controls1">
-<script defer src="/studio.js?v=controls1"></script>
+<link rel="preload" href="/style.css?v=inquiries2" as="style">
+<link rel="stylesheet" href="/style.css?v=inquiries2">
+<script defer src="/studio.js?v=inquiries2"></script>
 </head>
 <body id="top">
 <header><a class="logo" href="/">Hikaya Studio</a><button class="menu-toggle" hidden aria-expanded="false" aria-controls="main-nav" aria-label="Open menu"><span></span><span></span></button><nav id="main-nav" aria-label="Main"><a href="/ai-reality-show-production" aria-current="page">AI reality shows</a><a href="/romance-microdramas">Romance microdramas</a><a href="/contact">Start a project</a></nav></header>
@@ -50,7 +50,9 @@
 <div class="pitch">
 <img src="/commission-emir.jpg" loading="lazy" alt="The emir and a woman in a gold headpiece facing each other at sunset">
 </div>
-<form data-subject="AI reality show production quote" id="inquiry" action="mailto:hikayadramaspace@gmail.com" method="post" enctype="text/plain">
+<form data-subject="AI reality show production quote" id="inquiry" action="https://hikayadrama.space/api/studio-inquiry" method="post">
+<input type="text" hidden name="website" tabindex="-1" autocomplete="off">
+<noscript>Please enable JavaScript or email hikayadramaspace@gmail.com.</noscript>
 <div class="wide inquiry-intro">
 <h2 id="commission-title">Request a production quote</h2>
 <p>Tell us about your platform, audience, language and launch date. A rough idea is enough to start.</p>
@@ -60,9 +62,9 @@
 <label>Email<input name="email" type="email" autocomplete="email" required maxlength="254" placeholder="you@company.com"></label>
 <label>Phone <span>(optional)</span><input name="phone" type="tel" autocomplete="tel" maxlength="40" placeholder="+1 555 012 3456"></label>
 <label class="wide">Message<textarea name="message" rows="3" required maxlength="1500" placeholder="What is the premise? Do you need a pilot or a season? Include episode count and length if known."></textarea></label>
-<div class="wide actions"><button class="brief" type="submit"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="2" y="4.5" width="20" height="15" rx="2.5"/><path d="m3 6 9 7 9-7"/></svg>Create email</button>
+<div class="wide actions"><button class="brief" type="submit" disabled><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="2" y="4.5" width="20" height="15" rx="2.5"/><path d="m3 6 9 7 9-7"/></svg>Send inquiry</button>
 </div>
-<small class="wide">Send the draft in your email app to reach the studio.</small>
+<small class="wide">We use your details to respond to your inquiry. <a href="/privacy">Privacy notice</a></small>
 <p class="wide" role="status" id="status"></p>
 </form>
 </section></main>
